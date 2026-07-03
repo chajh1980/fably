@@ -1,0 +1,8 @@
+{
+  "name": "fably",
+  "version": "0.1.0",
+  "description": "Run any Claude model (or GPT via Codex) closer to Fable 5 — the full 5-layer operating spec as routed packs, plus a deterministic enforcement floor (unified stop gate, executing verification gate, bilingual KO/EN signals). fablize 2.1.0 lineage (MIT).",
+  "author": {
+    "name": "Junghoo Cha"
+  }
+}

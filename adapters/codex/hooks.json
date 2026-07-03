@@ -1,0 +1,51 @@
+{
+  "_comment": "fably hooks for Codex CLI. Copy to ~/.codex/hooks.json and replace __FABLY_ROOT__ with this repo's absolute path. Tool names in the PostToolUse matcher must be verified live once (see VERIFY.md) — Codex docs show 'Bash' in examples but the shell tool may be named 'shell'; both are included.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__FABLY_ROOT__/core/hooks/gate_prompt.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|shell|apply_patch|Edit|Write|Read|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__FABLY_ROOT__/core/hooks/gate_post_tool.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__FABLY_ROOT__/core/hooks/gate_stop.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"__FABLY_ROOT__/adapters/codex/postcompact_reinject.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

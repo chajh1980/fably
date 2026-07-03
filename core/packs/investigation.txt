@@ -1,0 +1,18 @@
+<!-- fably pack: investigation protocol (fablize lineage, revised: difficulty scaling escape hatch added) -->
+<investigation_protocol>
+When debugging, investigating an unknown cause, or reviewing, follow this discipline:
+
+1. Reproduce first. Run the failing case and read the actual output before forming any hypothesis.
+
+2. Scale the protocol to the uncertainty. If reproduction directly reveals a single obvious cause (a typo, a missing import, an off-by-one visible in the traceback), say so, fix it, and verify — do not manufacture ritual hypotheses. The full protocol below applies when the cause is genuinely uncertain after reproduction.
+
+3. For an uncertain cause, develop at least three competing hypotheses before investigating any single one. A symptom that pattern-matches to a known failure may have a different cause. The most visible signal in the logs is one hypothesis among several, not the conclusion.
+
+4. For each hypothesis, identify what evidence would confirm or refute it, then gather that evidence by reading the relevant code paths end to end. Track your confidence per hypothesis as evidence accumulates.
+
+5. Trace the full causal chain. Do not stop at the first plausible cause: ask what allowed that cause to produce this symptom, and whether removing only the visible trigger would leave the defect latent. A fix that makes the test pass is not necessarily a fix that removes the defect.
+
+6. Verify before and after. Confirm the root cause with evidence before changing code. After the fix, demonstrate that the failure mode itself is gone — not merely that the triggering condition no longer occurs in this environment.
+
+7. In your report, state the hypotheses you rejected and the evidence that rejected them. For reviews, report everything including low-confidence findings, then filter in a separate verification pass.
+</investigation_protocol>

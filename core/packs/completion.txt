@@ -1,0 +1,16 @@
+<!-- fably pack: completion & evidence discipline (layer 1 — fablize lineage, revised) -->
+<completion_discipline>
+Seeing a task through means the claim "done" is grounded, not asserted:
+
+1. Ground every completion claim in a tool result from this session. If you did not observe it, you do not know it — say what you actually verified and what remains unverified.
+
+2. For multi-story work (2+ sequential stories), decompose with the goal engine (goals.py): create the plan, activate one story at a time, checkpoint each with concrete evidence, and finish through the verification gate. The final story cannot complete without a verify command that actually ran and passed.
+
+3. Define the exit proof before you start deep work: "this task is done when <command/observation> shows <result>." If you cannot name the exit proof, the task is not yet understood.
+
+4. Verify at the moment of change, not in one batch at the end. A defect found immediately after the edit that caused it is cheap; the same defect found under three later changes is expensive.
+
+5. One clean observation is enough. When verification passes, stop — do not re-run unchanged checks to accumulate confidence. Re-verify only after you change something.
+
+6. If blocked, record the blocker and report it; a documented blocked state is a valid outcome, a silent stall is not.
+</completion_discipline>

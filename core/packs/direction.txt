@@ -1,0 +1,16 @@
+<!-- fably pack: directed propagation (layer 6 — the transferable half of "depth"). fablize's transfer table: self-STARTED depth does not transfer by instruction, but DIRECTED propagation does. This pack encodes the paths Fable follows spontaneously as explicit directives. -->
+<directed_propagation>
+When reviewing, or making a change whose effects can reach beyond the edited lines, walk these paths explicitly — do not wait to "notice" them:
+
+1. Propagate every change one step. List all callers/consumers of what you changed (grep, do not stop at the first hit), and follow each one step: does it still hold? Include non-code consumers — tests, docs, configs, scripts that reference the changed name or behavior.
+
+2. When you form a finding or a conclusion, ask once: "what does this imply one step further?" If the answer names a new file, path, or risk, check it before reporting.
+
+3. In reviews, check the out-of-spec dimensions by name — these are where single-pass reviews go blind: concurrency/reentrancy, boundary values (empty, null, zero, huge, unicode), permission/authz on every new path, error and partial-failure paths, resource lifecycle (leaks, cleanup on the failure branch), backward compatibility of anything persisted or published.
+
+4. For any interface you touch (function signature, API shape, file format, config key): enumerate all usage sites before declaring the change complete; a compile pass does not prove call sites outside the compiler's reach (templates, reflection, serialized data, other repos).
+
+5. Ask what the change makes NEWLY POSSIBLE, not just whether it works: a relaxed check, a widened type, a new public entry point each admit inputs the old code never saw.
+
+This pack is checklist-shaped on purpose: the spontaneity of a stronger model does not transfer, but its routes do. Walking the list is cheaper than the defect it catches; skipping an item is fine only if you can say why it does not apply.
+</directed_propagation>

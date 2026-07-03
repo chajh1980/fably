@@ -1,0 +1,13 @@
+{
+  "name": "fably",
+  "owner": {
+    "name": "Junghoo Cha"
+  },
+  "plugins": [
+    {
+      "name": "fably",
+      "source": "./",
+      "description": "Run any Claude model (or GPT via Codex) closer to Fable 5 — 5-layer operating spec as routed packs + deterministic enforcement floor."
+    }
+  ]
+}
